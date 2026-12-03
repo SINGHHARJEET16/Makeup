@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manmeet Kaur – Makeup Artist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf3f1; --surface:#ffffff; --ink:#2b1220; --muted:#6e5560; --line:#ecd9d8;
+  --tint:#7a1f3d; --on-tint:#fff4ee; --gold:#c8811a;
+  --serif:"Fraunces",Georgia,serif; --sans:"Figtree",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1b0d15; --surface:#27131e; --ink:#f8e9e6; --muted:#c3a6ad; --line:#43232f; --gold:#e8a13a}
+}
+:root[data-theme="dark"]{--bg:#1b0d15; --surface:#27131e; --ink:#f8e9e6; --muted:#c3a6ad; --line:#43232f; --gold:#e8a13a}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 var(--sans)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* hero */
+.hero{background:var(--tint);color:var(--on-tint);transition:background .6s ease;padding:1.25rem 0 4rem}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-weight:500}
+nav .links{display:flex;gap:1.4rem}
+nav a{text-decoration:none;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+.hero h1{font:400 clamp(3.2rem,11vw,8rem)/.95 var(--serif);letter-spacing:-.025em;margin:4rem 0 1.5rem}
+.hero h1 em{font-style:italic;display:block;padding-left:.12em}
+.hero p.lead{max-width:34ch;font-size:1.2rem;margin:0 0 2rem}
+.btn{display:inline-block;background:var(--on-tint);color:#2b1220;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 1rem var(--sans)}
+.btn:hover{background:#fff}
+.swatches{display:flex;gap:.7rem;margin-top:3rem;align-items:center;flex-wrap:wrap}
+.swatches span{font-size:.95rem;margin-right:.4rem;opacity:.9}
+.sw{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:3px solid var(--on-tint);outline-offset:3px}
+
+/* sections */
+section{padding:4.5rem 0}
+h2{font:400 clamp(2rem,5vw,3.2rem)/1.1 var(--serif);letter-spacing:-.015em;margin:0 0 .6rem}
+.sub{color:var(--muted);max-width:52ch;margin:0 0 2.5rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:220px 220px 14px 14px;background:linear-gradient(160deg,var(--gold),var(--tint));display:grid;place-items:center;color:var(--on-tint);font:italic 400 6rem var(--serif)}
+.about p{max-width:52ch}
+
+.services{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr auto;gap:.2rem 2rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.row h3{font:600 1.35rem var(--serif);margin:0}
+.row p{margin:0;color:var(--muted);grid-column:1}
+.row .price{grid-row:1;grid-column:2;font-weight:600;color:var(--gold);white-space:nowrap}
+
+.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.look{aspect-ratio:3/4;border-radius:14px;padding:1.1rem;display:flex;align-items:flex-end;color:#fff;font:italic 400 1.5rem var(--serif);position:relative;overflow:hidden}
+.look:nth-child(1){background:radial-gradient(circle at 30% 25%,#f3b6a0,#b3394f 60%,#5a1530)}
+.look:nth-child(2){background:radial-gradient(circle at 70% 30%,#f5d27a,#c8811a 55%,#5a3410)}
+.look:nth-child(3){background:radial-gradient(circle at 40% 30%,#e7b9d6,#8b3a7a 60%,#32142f)}
+.look:nth-child(4){background:radial-gradient(circle at 60% 25%,#ffd9c7,#d9755c 55%,#6d2430)}
+
+.book{background:var(--surface);border-top:1px solid var(--line)}
+.book .grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+label{display:block;font-weight:600;margin:0 0 .35rem}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;margin-bottom:1rem}
+.book .btn{background:var(--tint);color:var(--on-tint)}
+.contact p{margin:.2rem 0}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;text-align:center}
+
+@media (max-width:760px){
+  .about,.book .grid{grid-template-columns:1fr;gap:2rem}
+  .portrait{max-width:300px}
+  .hero h1{margin-top:3rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <strong>Manmeet Kaur</strong>
+      <div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#looks">Looks</a><a href="#book">Book</a></div>
+    </nav>
+    <h1>Makeup<em>by Manmeet</em></h1>
+    <p class="lead">Bridal, party and everyday makeup that looks like you, only more so.</p>
+    <a class="btn" href="#book">Book a date</a>
+    <div class="swatches" role="group" aria-label="Pick a shade for the page">
+      <span>Pick a shade</span>
+      <button class="sw" style="background:#7a1f3d" data-c="#7a1f3d" aria-label="Berry" aria-pressed="true"></button>
+      <button class="sw" style="background:#b3394f" data-c="#b3394f" aria-label="Rose" aria-pressed="false"></button>
+      <button class="sw" style="background:#a4561e" data-c="#a4561e" aria-label="Terracotta" aria-pressed="false"></button>
+      <button class="sw" style="background:#4a2a5e" data-c="#4a2a5e" aria-label="Plum" aria-pressed="false"></button>
+      <button class="sw" style="background:#1f4a3f" data-c="#1f4a3f" aria-label="Emerald" aria-pressed="false"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="about"><div class="wrap about">
+  <div class="portrait" aria-hidden="true">MK</div>
+  <div>
+    <h2>Hi, I'm Manmeet.</h2>
+    <p>I'm a professional makeup artist. I work with skin first, then colour, so your makeup feels comfortable, lasts through the photos and the dancing, and still looks like your face.</p>
+    <p>Every booking starts with a short chat about your outfit, your skin and the look you have in mind. I bring my own kit, hygienic tools and touch-up supplies.</p>
+  </div>
+</div></section>
+
+<section id="services" class="services"><div class="wrap">
+  <h2>Services</h2>
+  <p class="sub">Prices are a starting point. Final quote depends on the date, location and number of people.</p>
+  <div class="row"><h3>Bridal makeup</h3><span class="price">from ₹15,000</span><p>Full trial-ready look, HD or airbrush finish, lashes and touch-up kit.</p></div>
+  <div class="row"><h3>Engagement &amp; reception</h3><span class="price">from ₹8,000</span><p>Camera-ready makeup built to last a long evening.</p></div>
+  <div class="row"><h3>Party &amp; occasion</h3><span class="price">from ₹3,500</span><p>Birthdays, sangeet, cocktail nights and festive events.</p></div>
+  <div class="row"><h3>Family &amp; bridesmaids</h3><span class="price">from ₹2,500 each</span><p>Group bookings with a tidy schedule, so everyone is ready on time.</p></div>
+  <div class="row"><h3>Photoshoot makeup</h3><span class="price">from ₹5,000</span><p>Clean, editorial or glam, matched to the shoot's brief.</p></div>
+</div></section>
+
+<section id="looks"><div class="wrap">
+  <h2>Looks</h2>
+  <p class="sub">A few of the styles I do most. Your look is always tailored to you.</p>
+  <div class="looks">
+    <div class="look">Classic bridal</div>
+    <div class="look">Golden glow</div>
+    <div class="look">Evening glam</div>
+    <div class="look">Soft everyday</div>
+  </div>
+</div></section>
+
+<section id="book" class="book"><div class="wrap grid">
+  <div>
+    <h2>Book your date</h2>
+    <p class="sub">Send the details and I'll reply on WhatsApp to confirm availability.</p>
+    <div class="contact">
+      <p><strong>WhatsApp:</strong> +91 98765 43210</p>
+      <p><strong>Instagram:</strong> @manmeetkaur.makeup</p>
+      <p><strong>Location:</strong> Delhi, travels for weddings</p>
+    </div>
+  </div>
+  <div>
+    <label for="n">Your name</label><input id="n" autocomplete="name">
+    <label for="s">Service</label>
+    <select id="s"><option>Bridal makeup</option><option>Engagement / reception</option><option>Party / occasion</option><option>Family / bridesmaids</option><option>Photoshoot</option></select>
+    <label for="d">Event date</label><input id="d" type="date">
+    <label for="m">Anything else?</label><textarea id="m" rows="3"></textarea>
+    <button class="btn" id="send" type="button">Send on WhatsApp</button>
+  </div>
+</div></section>
+</main>
+
+<footer>© 2026 Manmeet Kaur · Makeup Artist</footer>
+
+<script>
+// Shade picker recolours the hero
+document.querySelectorAll('.sw').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.documentElement.style.setProperty('--tint',b.dataset.c);
+    document.querySelectorAll('.sw').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  });
+});
+// WhatsApp booking message (replace the number with the real one)
+var WA='919876543210';
+document.getElementById('send').addEventListener('click',function(){
+  var t='Hi Manmeet, I would like to book '+document.getElementById('s').value+
+    '. Name: '+(document.getElementById('n').value||'-')+
+    '. Date: '+(document.getElementById('d').value||'-')+
+    '. '+document.getElementById('m').value;
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank');
+});
+</script>
+</body>
+</html>
